@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Granja B&amp;L | Pollo Fresco y Milanesas en Lomas de Zamora</title>
+  <meta name="description" content="Pollería en Lomas de Zamora: pollo fresco del día, milanesas caseras y promos por kilo. Retirá sin fila o pedí envío gratis desde $30.000. Cuenta DNI.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#143625">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Granja B&amp;L">
+  <meta property="og:title" content="Granja B&amp;L | Pollo Fresco y Milanesas en Lomas de Zamora">
+  <meta property="og:description" content="Armá tu pedido por kilo desde el celular, elegí cómo lo preparamos y retirá sin fila o recibilo en Lomas, Banfield y Temperley.">
+  <meta property="og:image" content="./img/promo-semana.jpg">
+  <meta property="og:image:alt" content="Pack Semana Familiar de Granja B&amp;L con supremas limpias, milanesas caseras y huevos de campo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Granja B&amp;L | Pollo Fresco y Milanesas en Lomas de Zamora">
+  <meta name="twitter:description" content="Pollo fresco del día, milanesas caseras y promos por kilo en Lomas de Zamora. Envío gratis desde $30.000.">
+  <meta name="twitter:image" content="./img/promo-semana.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23143625'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23F59E0B' stroke-width='2.5' stroke-dasharray='3 3'/%3E%3Cpath d='M22 41 C22 28, 30 20, 42 20 C42 32, 34 41, 22 41 Z' fill='%23F59E0B'/%3E%3Cpath d='M22 41 L36 27' stroke='%23143625' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Preload LCP Hero Image -->
+  <link rel="preload" as="image" href="./img/hero-granja.jpg" fetchpriority="high">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Schema.org JSON-LD: GroceryStore + LocalBusiness + OfferCatalog -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["GroceryStore", "LocalBusiness"],
+    "name": "Granja B&L",
+    "description": "Pollería y granja en Lomas de Zamora con pollo fresco del día, milanesas caseras, promos por kilo y huevos de campo. Retiro sin fila y envíos en Lomas de Zamora, Banfield y Temperley.",
+    "image": "./img/hero-granja.jpg",
+    "priceRange": "$$",
+    "currenciesAccepted": "ARS",
+    "paymentAccepted": "Efectivo, Cuenta DNI, Mercado Pago, Tarjeta de Débito, Transferencia Bancaria",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lomas de Zamora",
+      "addressRegion": "Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Lomas de Zamora" },
+      { "@type": "City", "name": "Banfield" },
+      { "@type": "City", "name": "Temperley" }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:30",
+        "closes": "13:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "16:30",
+        "closes": "20:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Sunday"],
+        "opens": "09:00",
+        "closes": "13:30"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Catálogo y Promos por Kilo — Granja B&L",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Pack Semana Familiar (2 kg suprema + 2 kg milanesas + 1/2 maple)" }, "price": "34900", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Promo Pata y Muslo x 3 kg" }, "price": "12900", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Promo Milanesas Caseras x 3 kg" }, "price": "21900", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Pollo Entero de Granja (por kg)" }, "price": "3900", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Pata y Muslo Fresco (por kg)" }, "price": "4600", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Suprema / Pechuga Limpia (por kg)" }, "price": "9800", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Alitas de Pollo (por kg)" }, "price": "3600", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Milanesas de Pollo Caseras (por kg)" }, "price": "7900", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Milanesas de Suprema (por kg)" }, "price": "10500", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Arrollado de Pollo Relleno (por kg)" }, "price": "11200", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Patitas / Medallones de Pollo (por kg)" }, "price": "7400", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Maple de Huevos Frescos (30 unidades)" }, "price": "6500", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Docena de Huevos de Campo (12 unidades)" }, "price": "2900", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Hamburguesas de Pollo Caseras (Pack x 6)" }, "price": "5400", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Pan Rallado / Rebozador (Bolsa 1 kg)" }, "price": "2400", "priceCurrency": "ARS", "availability": "https://schema.org/InStock" }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#catalogo" class="skip-link">Saltar al catálogo y promos</a>
+
+  <!-- Sprite SVG Cohesivo (Cero emojis UI) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
+    <defs>
+      <symbol id="icon-cart" viewBox="0 0 24 24">
+        <circle cx="9" cy="20" r="1.4" fill="currentColor"/>
+        <circle cx="19" cy="20" r="1.4" fill="currentColor"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 3h3l2.4 11.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
+      </symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.01c-.25.7-1.44 1.33-2 1.41-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/>
+      </symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12.6 2.3c.3 2.5-1.1 4.1-2.2 5.4-1.2 1.4-2.4 2.8-2.4 5.1 0 2.6 2 4.8 4.6 4.8 2.9 0 5-2.3 5-5.3 0-2.5-1.4-4.7-2.7-6.2-.2 1.3-.9 2.3-1.9 2.8.7-2.2.8-4.7-.4-6.6Zm-.6 17.7c-4.3 0-7.5-3.3-7.5-7.6 0-3.7 2.2-6.1 4-8.1.9-1 1.7-1.9 2.1-3.1.2-.5.8-.7 1.3-.4 2.4 1.5 3.5 4.2 3.1 6.7.7-.6 1.2-1.4 1.4-2.5.1-.6.8-.9 1.3-.5 2.1 1.8 3.8 4.8 3.8 8 0 4.3-3.4 7.5-7.5 7.5h-2Z"/>
+      </symbol>
+      <symbol id="icon-drumstick" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15.4 15.6a5.5 5.5 0 1 0-7-7c-1.5 1.5-1.8 3.5-1.2 5.2L4.7 16.3a1.7 1.7 0 0 0-2.2 2.4 1.7 1.7 0 0 0 2.4 2.2l2.5-2.5c1.7.6 3.7.3 5.2-1.2l2.8-1.6Z"/>
+      </symbol>
+      <symbol id="icon-utensils" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M19 3v18M19 3c-2.5 1.5-4 4.5-4 8h4"/>
+      </symbol>
+      <symbol id="icon-egg" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3c-3.8 0-7 6.2-7 11a7 7 0 1 0 14 0c0-4.8-3.2-11-7-11Z"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/>
+      </symbol>
+      <symbol id="icon-wheat" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21V6M12 6c-2.5 0-4.5-1.6-4.5-3.5C9.5 2.5 12 4 12 6Zm0 0c2.5 0 4.5-1.6 4.5-3.5C14.5 2.5 12 4 12 6Zm0 5c-3 0-5-1.8-5-4 2.5 0 5 1.7 5 4Zm0 0c3 0 5-1.8 5-4-2.5 0-5 1.7-5 4Zm0 5c-3 0-5-1.8-5-4 2.5 0 5 1.7 5 4Zm0 0c3 0 5-1.8 5-4-2.5 0-5 1.7-5 4Z"/>
+      </symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Zm0 0 7-7"/>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.5 2"/>
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/>
+        <circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-card" viewBox="0 0 24 24">
+        <rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" d="M2.5 10h19M6.5 15h4"/>
+      </symbol>
+      <symbol id="icon-truck" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3V7Zm11 3h4l3 3v3h-7v-6ZM7 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+      </symbol>
+      <symbol id="icon-store" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 10v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9M3 10l1.6-5.2A1 1 0 0 1 5.6 4h12.8a1 1 0 0 1 1 .8L21 10a2.6 2.6 0 0 1-5.2 0 2.6 2.6 0 0 1-5.2 0A2.6 2.6 0 0 1 5.4 10 2.6 2.6 0 0 1 3 10Zm6 10v-5h6v5"/>
+      </symbol>
+      <symbol id="icon-bag" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1.2 13H4.8L6 7Zm3 0a3 3 0 1 1 6 0"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9L12 2.5Z"/>
+      </symbol>
+      <symbol id="icon-snowflake" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/>
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 12h14"/>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M9 6V4h6v2m3 0-1 14H7L6 6"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Header Sticky -->
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Granja B&amp;L — Inicio">
+        <svg class="brand-emblem" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#143625"/>
+          <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#8C5832" stroke-width="2"/>
+          <circle cx="32" cy="32" r="23" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>
+          <path d="M13 42 C10 34, 11 25, 16 19 M51 42 C54 34, 53 25, 48 19" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>
+          <text x="32" y="38.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="20" fill="#FEF3C7" letter-spacing="-0.8">B&amp;L</text>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Granja B&amp;L</span>
+          <span class="brand-sub">Pollería &amp; Granja · Lomas</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#armador">Armá tu semana</a>
+        <a href="#promos">Promos por kilo</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#ubicacion">Horarios y Envíos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-gold btn-header" id="header-cart-btn">
+          <svg width="18" height="18" aria-hidden="true"><use href="#icon-cart"></use></svg>
+          <span class="cart-label-full">Mi pedido</span>
+          <span class="cart-label-short">Pedido</span>
+          <span class="cart-count" id="header-cart-count" hidden>0</span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+      <div class="container mobile-nav-inner">
+        <a href="#armador">Armador de compra semanal</a>
+        <a href="#promos">Promos por kilo</a>
+        <a href="#catalogo">Catálogo completo</a>
+        <a href="#como-funciona">Cómo retirar sin fila</a>
+        <a href="#ubicacion">Horarios y Envíos</a>
+        <a href="cartel-qr.html" target="_blank" rel="noopener noreferrer">Ver Cartel QR del mostrador ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- 1. HERO EDITORIAL CON ENTORNO REAL DE GRANJA -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-farm-bg" aria-hidden="true">
+        <img src="img/hero-granja.jpg" alt="" class="hero-farm-img" fetchpriority="high" width="1344" height="756">
+        <div class="hero-farm-scrim"></div>
+      </div>
+      <canvas id="farm-canvas" class="farm-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill" id="live-farm-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="live-farm-status">Pollería y granja en Lomas de Zamora · Ingreso diario</span>
+          </div>
+
+          <h1 id="hero-title">
+            Pollo fresco de granja y <span>milanesas caseras</span> listas para llevar
+          </h1>
+
+          <p class="hero-lead">
+            Armá tu pedido por kilo desde el celular, elegí cómo lo cortamos y pasá a retirar <strong>sin hacer fila</strong> o recibilo en Lomas, Banfield y Temperley.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-gold">Armar mi pedido →</a>
+            <a href="#armador" class="btn btn-outline-light">Calcular mi semana</a>
+          </div>
+
+          <ul class="hero-trust" role="list">
+            <li><svg width="15" height="15" aria-hidden="true"><use href="#icon-check"></use></svg><span>Ingreso diario de pollo fresco</span></li>
+            <li><svg width="15" height="15" aria-hidden="true"><use href="#icon-check"></use></svg><span>Milanesas rebozadas a mano cada mañana</span></li>
+            <li><svg width="15" height="15" aria-hidden="true"><use href="#icon-check"></use></svg><span>Envío gratis desde $30.000 · Cuenta DNI y Mercado Pago</span></li>
+          </ul>
+        </div>
+
+        <!-- Tarjeta Editorial Destacada: Pack Semana Familiar -->
+        <aside class="hero-card-wrap" aria-label="Promo destacada del día">
+          <div class="hero-promo-card" data-sync-card="promo-semana">
+            <div class="promo-card-photo">
+              <img src="img/promo-semana.jpg" alt="Pack Semana Familiar con supremas limpias, milanesas caseras y huevos de campo" width="640" height="360" decoding="async">
+              <div class="promo-card-head">
+                <span class="promo-tag"><svg width="13" height="13" aria-hidden="true"><use href="#icon-flame"></use></svg><span>Promo más pedida</span></span>
+                <span class="promo-save">Ahorrás $7.600</span>
+              </div>
+            </div>
+
+            <div class="promo-card-body">
+              <h2>Pack Semana Familiar</h2>
+              <p class="promo-desc">Te resuelve almuerzos y cenas de toda la semana y ya incluye envío gratis.</p>
+
+              <ul class="promo-items" role="list">
+                <li>
+                  <span class="promo-item-ico" aria-hidden="true"><svg width="17" height="17"><use href="#icon-drumstick"></use></svg></span>
+                  <div class="promo-item-copy">
+                    <strong>2 kg de Suprema limpia</strong>
+                    <span>Lista para plancha, horno o bifecitos</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="promo-item-ico" aria-hidden="true"><svg width="17" height="17"><use href="#icon-utensils"></use></svg></span>
+                  <div class="promo-item-copy">
+                    <strong>2 kg de Milanesas caseras</strong>
+                    <span>Rebozadas a mano cada mañana</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="promo-item-ico" aria-hidden="true"><svg width="17" height="17"><use href="#icon-egg"></use></svg></span>
+                  <div class="promo-item-copy">
+                    <strong>1/2 Maple de Huevos frescos</strong>
+                    <span>15 unidades seleccionadas de campo</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="promo-bottom">
+                <div>
+                  <span class="promo-old">$42.500</span>
+                  <strong class="promo-price">$34.900</strong>
+                  <span class="promo-ship-note">Incluye envío sin cargo</span>
+                </div>
+                <div class="card-action-slot" data-action-slot="promo-semana" data-btn-variant="whatsapp">
+                  <button type="button" class="btn btn-whatsapp btn-sm" data-add-id="promo-semana">
+                    <svg width="15" height="15" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                    <span>Sumar pack</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <svg class="hero-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C320,62 660,0 1040,30 C1230,45 1360,38 1440,22 L1440,54 L0,54 Z" fill="#143625"/>
+      </svg>
+    </section>
+
+    <!-- MARQUESINA CONTINUA DE GRANJA -->
+    <div class="farm-marquee" aria-hidden="true">
+      <div class="farm-marquee-track">
+        <div class="farm-marquee-group">
+          <span>Granja B&amp;L · Pollo Fresco Todos los Días</span><span class="m-dot">✦</span>
+          <span>Milanesas Caseras a Mano</span><span class="m-dot">✦</span>
+          <span>Envío Gratis Desde $30.000</span><span class="m-dot">✦</span>
+          <span>Huevos de Campo</span><span class="m-dot">✦</span>
+          <span>Pedí por WhatsApp y Retirá Sin Fila</span><span class="m-dot">✦</span>
+          <span>Lomas · Banfield · Temperley</span><span class="m-dot">✦</span>
+        </div>
+        <div class="farm-marquee-group">
+          <span>Granja B&amp;L · Pollo Fresco Todos los Días</span><span class="m-dot">✦</span>
+          <span>Milanesas Caseras a Mano</span><span class="m-dot">✦</span>
+          <span>Envío Gratis Desde $30.000</span><span class="m-dot">✦</span>
+          <span>Huevos de Campo</span><span class="m-dot">✦</span>
+          <span>Pedí por WhatsApp y Retirá Sin Fila</span><span class="m-dot">✦</span>
+          <span>Lomas · Banfield · Temperley</span><span class="m-dot">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. PILARES DE FRESCURA Y CONFIANZA -->
+    <section class="pillars-section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <h2 id="pillars-heading" class="visually-hidden">Cómo preparamos cada pedido en Granja B&amp;L</h2>
+        <div class="farm-story-bar">
+          <span class="eyebrow eyebrow--ico"><svg width="15" height="15" aria-hidden="true"><use href="#icon-wheat"></use></svg><span>Directo del campo a tu mesa</span></span>
+          <p>En <strong>Granja B&amp;L</strong> trabajamos con pollo fresco de ingreso diario, huevos de campo y elaborados hechos cada mañana en nuestro mostrador de Lomas de Zamora.</p>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar-card spotlight-card">
+            <div class="pillar-icon" aria-hidden="true"><svg width="24" height="24"><use href="#icon-leaf"></use></svg></div>
+            <h3>Pollo fresco del día</h3>
+            <p>Entero, pata y muslo o suprema con cadena de frío controlada e ingreso diario, sin congelar.</p>
+          </article>
+
+          <article class="pillar-card spotlight-card">
+            <div class="pillar-icon" aria-hidden="true"><svg width="24" height="24"><use href="#icon-utensils"></use></svg></div>
+            <h3>Cortado y separado a tu gusto</h3>
+            <p>Indicás en un toque si lo querés troceado, sin piel o en bolsitas de 1 kg para freezer y te lo dejamos listo.</p>
+          </article>
+
+          <article class="pillar-card spotlight-card">
+            <div class="pillar-icon" aria-hidden="true"><svg width="24" height="24"><use href="#icon-clock"></use></svg></div>
+            <h3>Retiro express sin fila</h3>
+            <p>Mandás tu pedido, te avisamos cuando está pesado y embolsado y pasás directo por mostrador.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ARMADOR INTERACTIVO DE COMPRA SEMANAL (CALCULADORA DE KILOS / FREEZER) -->
+    <section id="armador" class="armador-section" aria-labelledby="armador-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Calculadora de Kilos y Freezer</span>
+          <h2 id="armador-heading" class="section-title">¿No sabés cuántos kilos pedir? Armá tu semana en un toque</h2>
+          <p class="section-lead">Elegí para cuántos cocinás y tu estilo de menú. Te calculamos la compra exacta con precios reales y la cargás al carrito en un clic.</p>
+        </div>
+
+        <div class="armador-board">
+          <div class="armador-controls">
+            <div class="armador-group">
+              <span class="armador-label">1. ¿Para cuántas personas cocinás?</span>
+              <div class="armador-sizes" role="radiogroup" aria-label="Cantidad de personas">
+                <button type="button" role="radio" aria-checked="false" class="armador-size-btn" data-size="2">
+                  <strong>2 personas</strong>
+                  <span>~3 a 4 kg</span>
+                </button>
+                <button type="button" role="radio" aria-checked="true" class="armador-size-btn" data-size="4">
+                  <strong>4 personas</strong>
+                  <span>~5 a 6 kg</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="armador-size-btn" data-size="6">
+                  <strong>6+ / Freezer</strong>
+                  <span>~7 a 9 kg</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="armador-group">
+              <span class="armador-label">2. Elegí tu estilo de semana</span>
+              <div class="armador-profiles" role="radiogroup" aria-label="Estilo de compra semanal">
+                <button type="button" role="radio" aria-checked="true" class="armador-profile-btn" data-profile="equilibrado">
+                  <span class="armador-prof-ico" aria-hidden="true"><svg width="19" height="19"><use href="#icon-leaf"></use></svg></span>
+                  <div>
+                    <strong>Equilibrado</strong>
+                    <span>Suprema, milanesas caseras, pata y muslo y huevos.</span>
+                  </div>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="armador-profile-btn" data-profile="milanesas">
+                  <span class="armador-prof-ico" aria-hidden="true"><svg width="19" height="19"><use href="#icon-utensils"></use></svg></span>
+                  <div>
+                    <strong>Full Milanesas</strong>
+                    <span>Rebozadas a mano y patitas listas para resolver cenas rápido.</span>
+                  </div>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="armador-profile-btn" data-profile="ahorro">
+                  <span class="armador-prof-ico" aria-hidden="true"><svg width="19" height="19"><use href="#icon-drumstick"></use></svg></span>
+                  <div>
+                    <strong>Ahorro máximo</strong>
+                    <span>Más kilos rendidores por menos presupuesto semanal.</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="armador-freezer-toggle" id="armador-freezer-toggle" aria-pressed="true">
+              <span class="freezer-check" aria-hidden="true"><svg width="14" height="14"><use href="#icon-check"></use></svg></span>
+              <span class="freezer-copy">
+                <svg width="16" height="16" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+                <span>Separado en bolsitas de 1 kg para freezer</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="armador-ticket" aria-live="polite">
+            <div class="ticket-head">
+              <div>
+                <span class="ticket-kicker" id="armador-ticket-kicker">Compra sugerida · 4 personas</span>
+                <h3 id="armador-ticket-title">Semana Equilibrada</h3>
+              </div>
+              <div class="ticket-chips">
+                <span class="ticket-chip" id="armador-weight-chip">5 kg + 15 huevos</span>
+                <span class="ticket-chip ticket-chip--soft" id="armador-meals-chip">~10 comidas</span>
+              </div>
+            </div>
+
+            <ul class="ticket-items" id="armador-items-list" role="list">
+              <!-- Renderizado desde app.js -->
+            </ul>
+
+            <div class="ship-meter" id="armador-ship-meter">
+              <div class="ship-meter-head">
+                <span class="ship-meter-text" id="armador-ship-text">Envío gratis desbloqueado</span>
+                <span class="ship-meter-pct" id="armador-ship-pct">100%</span>
+              </div>
+              <div class="ship-track" role="progressbar" aria-label="Progreso hacia envío gratis de $30.000" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="30000" id="armador-ship-bar-wrap">
+                <div class="ship-fill" id="armador-ship-fill"></div>
+              </div>
+            </div>
+
+            <div class="ticket-foot">
+              <div class="ticket-total-box">
+                <span class="ticket-avg" id="armador-avg-price">$7.900/kg aprox.</span>
+                <strong class="ticket-total" id="armador-total-price">$39.500</strong>
+              </div>
+              <button type="button" class="btn btn-whatsapp btn-full" id="armador-add-btn">
+                <svg width="18" height="18" aria-hidden="true"><use href="#icon-cart"></use></svg>
+                <span>Sumar este pack al pedido</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROMOS POR KILO DESTACADAS -->
+    <section id="promos" class="promos-section" aria-labelledby="promos-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ahorro real por pack</span>
+          <h2 id="promos-heading" class="section-title">Promos por kilo que bajan el ticket semanal</h2>
+          <p class="section-lead">Llevando por pack pagás menos por kilo. Tocá <strong>Sumar</strong> para cargarlas en tu pedido.</p>
+        </div>
+
+        <div class="promos-grid" id="promos-grid">
+          <!-- Renderizado desde app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CATÁLOGO COMPLETO FILTRABLE -->
+    <section id="catalogo" class="catalog-section" aria-labelledby="catalogo-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Mostrador Digital</span>
+          <h2 id="catalogo-heading" class="section-title">Elegí cortes frescos, elaborados caseros y huevos</h2>
+          <p class="section-lead">Precios de referencia por kilo o unidad. En cortes por peso te confirmamos el importe exacto al pesar en mostrador.</p>
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Categorías de productos de granja">
+          <button type="button" class="cat-tab" role="tab" aria-selected="true" data-cat="todos">
+            <span>Todo el mostrador</span>
+          </button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="fresco">
+            <svg width="16" height="16" aria-hidden="true"><use href="#icon-drumstick"></use></svg>
+            <span>Pollo fresco</span>
+          </button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="elaborados">
+            <svg width="16" height="16" aria-hidden="true"><use href="#icon-utensils"></use></svg>
+            <span>Milanesas y elaborados</span>
+          </button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="huevos">
+            <svg width="16" height="16" aria-hidden="true"><use href="#icon-egg"></use></svg>
+            <span>Huevos y pan rallado</span>
+          </button>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Renderizado desde app.js -->
+        </div>
+
+        <noscript>
+          <div class="noscript-catalog">
+            <h3>Lista de precios de referencia — Granja B&amp;L</h3>
+            <ul>
+              <li>Pack Semana Familiar (2 kg suprema + 2 kg milanesas + 1/2 maple) — $34.900</li>
+              <li>Promo Pata y Muslo x 3 kg — $12.900</li>
+              <li>Promo Milanesas Caseras x 3 kg — $21.900</li>
+              <li>Pollo Entero de Granja (kg) — $3.900</li>
+              <li>Pata y Muslo Fresco (kg) — $4.600</li>
+              <li>Suprema / Pechuga Limpia (kg) — $9.800</li>
+              <li>Alitas de Pollo (kg) — $3.600</li>
+              <li>Milanesas de Pollo Caseras (kg) — $7.900</li>
+              <li>Milanesas de Suprema (kg) — $10.500</li>
+              <li>Arrollado de Pollo Relleno (kg) — $11.200</li>
+              <li>Patitas / Medallones de Pollo (kg) — $7.400</li>
+              <li>Maple de Huevos Frescos (30 u.) — $6.500</li>
+              <li>Docena de Huevos de Campo (12 u.) — $2.900</li>
+              <li>Hamburguesas de Pollo Caseras (Pack x 6) — $5.400</li>
+              <li>Pan Rallado / Rebozador (1 kg) — $2.400</li>
+            </ul>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- 6. CÓMO PEDIR SIN HACER FILA -->
+    <section id="como-funciona" class="steps-section" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Súper simple</span>
+          <h2 id="steps-heading" class="section-title">Pedí en un minuto y evitá la espera en mostrador</h2>
+          <p class="section-lead">Ideal para mandar tu pedido antes de salir del trabajo o resolver la compra del fin de semana.</p>
+        </div>
+
+        <div class="steps-wrap">
+          <div class="steps-line" aria-hidden="true"><span class="steps-line-fill"></span></div>
+          <ol class="steps-grid" role="list">
+            <li class="step-card spotlight-card">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Armás tu pedido por kilo</h3>
+              <p>Sumás cortes, elaborados o promos desde el catálogo o el armador de compra semanal.</p>
+            </li>
+            <li class="step-card spotlight-card">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Elegís preparación y entrega</h3>
+              <p>Marcás cómo lo cortamos, tu medio de pago y si retirás sin fila o pedís envío a domicilio.</p>
+            </li>
+            <li class="step-card spotlight-card">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Confirmamos peso y entregamos</h3>
+              <p>Recibimos el detalle ordenado, te pasamos el peso exacto y retirás directo sin cola.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. UBICACIÓN, HORARIOS Y MEDIOS DE PAGO -->
+    <section id="ubicacion" class="location-section" aria-labelledby="location-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Dónde estamos</span>
+          <h2 id="location-heading" class="section-title">Horarios, zonas de envío y medios de pago</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-card spotlight-card">
+            <ul class="info-list" role="list">
+              <li>
+                <span class="info-ico" aria-hidden="true"><svg width="20" height="20"><use href="#icon-pin"></use></svg></span>
+                <div>
+                  <!-- TODO: reemplazar por calle y altura exacta cuando el local la confirme -->
+                  <strong>Zona del local</strong>
+                  <span>Lomas de Zamora, Zona Sur (GBA) · Te confirmamos la dirección exacta al coordinar tu pedido.</span>
+                </div>
+              </li>
+              <li>
+                <span class="info-ico" aria-hidden="true"><svg width="20" height="20"><use href="#icon-clock"></use></svg></span>
+                <div>
+                  <strong>Horarios de atención</strong>
+                  <span>Lunes a Sábados: 8:30 a 13:30 hs y 16:30 a 20:30 hs · Domingos: 9:00 a 13:30 hs.</span>
+                </div>
+              </li>
+              <li>
+                <span class="info-ico" aria-hidden="true"><svg width="20" height="20"><use href="#icon-card"></use></svg></span>
+                <div>
+                  <strong>Medios de pago</strong>
+                  <span>Efectivo, Cuenta DNI, Mercado Pago, Débito y Transferencia bancaria.</span>
+                </div>
+              </li>
+              <li>
+                <span class="info-ico" aria-hidden="true"><svg width="20" height="20"><use href="#icon-truck"></use></svg></span>
+                <div>
+                  <strong>Envíos a domicilio</strong>
+                  <span>Entregas en el día en Lomas de Zamora, Banfield y Temperley. Envío gratis desde $30.000.</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="location-btns">
+              <button type="button" class="btn btn-whatsapp btn-full" id="direct-wa-btn">
+                <svg width="19" height="19" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                <span>Consultar por WhatsApp →</span>
+              </button>
+              <a href="cartel-qr.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-full">
+                Ver Cartel QR para mostrador ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <iframe
+              title="Mapa de referencia de Granja B&amp;L en Lomas de Zamora, Buenos Aires"
+              src="https://www.google.com/maps?q=Lomas+de+Zamora,+Buenos+Aires,+Argentina&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <div class="map-foot">
+              <span>Lomas de Zamora, Buenos Aires</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Lomas+de+Zamora,+Buenos+Aires" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-accent" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div>
+        <strong>Granja B&amp;L — Pollería &amp; Productos de Granja</strong>
+        <p>Pollo fresco del día, milanesas caseras, promos por kilo y huevos de campo · Lomas de Zamora.</p>
+      </div>
+      <div class="footer-credit">
+        <span>Diseño web interactivo por <a href="https://instagram.com/estudioalbiceleste" target="_blank" rel="noopener noreferrer">Estudio Albiceleste</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra flotante inferior cuando hay productos en el carrito -->
+  <div class="floating-cart-bar" id="floating-cart-bar" aria-hidden="true" inert>
+    <button type="button" class="floating-cart-btn" id="open-cart-bar-btn">
+      <span class="fc-left">
+        <span class="fc-badge" id="bar-cart-count">0</span>
+        <span class="fc-copy">
+          <span class="fc-label">Ver mi pedido</span>
+          <span class="fc-ship-sub" id="bar-ship-sub">Faltan $30.000 para envío gratis</span>
+        </span>
+      </span>
+      <span class="fc-right">
+        <strong id="bar-cart-total">$0</strong>
+        <span class="fc-arrow" aria-hidden="true">→</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Toast de confirmación -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal nativo del Carrito (Bottom-sheet móvil / Modal centrado desktop) -->
+  <dialog id="cart-dialog" class="cart-dialog" closedby="any" aria-labelledby="cart-title">
+    <div class="cart-sheet">
+      <header class="cart-head">
+        <div>
+          <h2 id="cart-title">Tu pedido en Granja B&amp;L</h2>
+          <p>Confirmamos el peso exacto antes de entregar.</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="cart-close" aria-label="Cerrar pedido" autofocus>
+            <svg width="20" height="20" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </form>
+      </header>
+
+      <!-- Barra fija de progreso hacia Envío Gratis ($30.000) -->
+      <div class="cart-ship-bar" id="cart-ship-bar" hidden>
+        <div class="ship-meter-head">
+          <span class="ship-meter-text" id="cart-ship-text"></span>
+          <span class="ship-meter-pct" id="cart-ship-pct">0%</span>
+        </div>
+        <div class="ship-track" role="progressbar" aria-label="Progreso hacia envío gratis de $30.000" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="0" id="cart-ship-bar-wrap">
+          <div class="ship-fill" id="cart-ship-fill"></div>
+        </div>
+      </div>
+
+      <div class="cart-body">
+        <div class="cart-empty" id="cart-empty">
+          <span class="cart-empty-ico" aria-hidden="true"><svg width="32" height="32"><use href="#icon-bag"></use></svg></span>
+          <strong>Tu pedido todavía está vacío</strong>
+          <p>Sumá cortes frescos, milanesas caseras o una promo por kilo para empezar.</p>
+          <button type="button" class="btn btn-forest btn-sm" id="cart-browse-btn">Ver el mostrador</button>
+        </div>
+
+        <ul class="cart-list" id="cart-list" hidden></ul>
+
+        <!-- Cross-sell inteligente de almacén de granja -->
+        <div class="cart-cross-sell" id="cart-cross-sell" hidden></div>
+
+        <div class="cart-options" id="cart-options" hidden>
+          <div class="opt-block">
+            <span class="opt-label">Modalidad de entrega</span>
+            <div class="delivery-toggle" role="radiogroup" aria-label="Modalidad de entrega">
+              <button type="button" role="radio" aria-checked="true" class="deliv-opt" data-delivery="retiro">
+                <svg width="17" height="17" aria-hidden="true"><use href="#icon-store"></use></svg>
+                <span>Retiro sin fila</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="deliv-opt" data-delivery="envio">
+                <svg width="17" height="17" aria-hidden="true"><use href="#icon-truck"></use></svg>
+                <span>Envío a domicilio</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="opt-block">
+            <label for="order-delivery-detail" class="opt-label" id="delivery-detail-label">¿A qué hora pasás? (opcional)</label>
+            <input type="text" id="order-delivery-detail" class="opt-input" placeholder="Ej: Hoy 18:30 hs">
+          </div>
+
+          <div class="opt-block">
+            <span class="opt-label">Medio de pago</span>
+            <div class="payment-chips" role="radiogroup" aria-label="Medio de pago">
+              <button type="button" role="radio" aria-checked="true" class="pay-chip" data-payment="Efectivo">Efectivo</button>
+              <button type="button" role="radio" aria-checked="false" class="pay-chip" data-payment="Cuenta DNI">Cuenta DNI</button>
+              <button type="button" role="radio" aria-checked="false" class="pay-chip" data-payment="Mercado Pago">Mercado Pago</button>
+              <button type="button" role="radio" aria-checked="false" class="pay-chip" data-payment="Débito">Débito</button>
+              <button type="button" role="radio" aria-checked="false" class="pay-chip" data-payment="Transferencia">Transferencia</button>
+            </div>
+          </div>
+
+          <div class="opt-block">
+            <span class="opt-label">Preparación rápida (tocá las que quieras)</span>
+            <div class="prep-chips" id="prep-chips">
+              <button type="button" class="prep-chip" aria-pressed="false" data-prep="Troceado en 8 presas">Troceado en 8 presas</button>
+              <button type="button" class="prep-chip" aria-pressed="false" data-prep="Sin piel">Sin piel</button>
+              <button type="button" class="prep-chip" aria-pressed="false" data-prep="Milanesas finitas">Milanesas finitas</button>
+              <button type="button" class="prep-chip" aria-pressed="false" data-prep="Separado en bolsas de 1 kg (freezer)">Bolsas de 1 kg (freezer)</button>
+            </div>
+          </div>
+
+          <div class="opt-block">
+            <label for="order-notes" class="opt-label">Aclaraciones extra (opcional)</label>
+            <input type="text" id="order-notes" class="opt-input" placeholder="Ej: Pechugas cortadas en bifecitos">
+          </div>
+        </div>
+      </div>
+
+      <footer class="cart-foot" id="cart-foot" hidden>
+        <div class="cart-total-row">
+          <div>
+            <span>Total estimado</span>
+            <small class="cart-weigh-note">Sujeto a pesaje en mostrador</small>
+          </div>
+          <strong id="cart-total">$0</strong>
+        </div>
+
+        <button type="button" class="btn btn-whatsapp btn-full" id="send-wa-btn">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+          <span>Enviar pedido por WhatsApp →</span>
+        </button>
+
+        <!-- Respaldo honesto cuando aún falta cargar el número real de WhatsApp -->
+        <div class="wa-fallback-panel" id="wa-fallback-panel" hidden>
+          <p><strong>Copiamos tu pedido.</strong> Estamos actualizando la línea directa de WhatsApp: podés abrir WhatsApp con el texto listo para enviarlo o mostrarlo directo en el mostrador.</p>
+          <a href="#" id="wa-fallback-open" class="btn btn-outline-dark btn-sm btn-full" target="_blank" rel="noopener noreferrer">Abrir WhatsApp con el mensaje listo ↗</a>
+        </div>
+
+        <div class="cart-sec-actions">
+          <button type="button" class="text-btn" id="copy-order-btn">
+            <svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"></use></svg>
+            <span>Copiar detalle del pedido</span>
+          </button>
+          <button type="button" class="text-btn text-btn--danger" id="clear-cart-btn">Vaciar pedido</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Botón discreto Volver Arriba con anillo circular de progreso (solo desktop) -->
+  <button type="button" id="farm-scroll-top" class="farm-scroll-top" aria-label="Volver al inicio" aria-hidden="true" tabindex="-1">
+    <svg class="farm-scroll-ring" viewBox="0 0 46 46" aria-hidden="true">
+      <circle class="farm-scroll-track" cx="23" cy="23" r="20"></circle>
+      <circle class="farm-scroll-fill" id="farm-scroll-ring-fill" cx="23" cy="23" r="20"></circle>
+    </svg>
+    <svg class="farm-scroll-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

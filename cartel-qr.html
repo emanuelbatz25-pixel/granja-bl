@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cartel QR de Mostrador | Granja B&amp;L</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f3ede0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: #143625;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+    }
+    .sheet {
+      width: min(100%, 540px);
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(13, 38, 26, 0.2);
+      border: 2px solid #143625;
+      text-align: center;
+    }
+    .top {
+      background: linear-gradient(145deg, #0d261a, #143625);
+      color: #ffffff;
+      padding: 2rem 1.75rem 1.75rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #f59e0b;
+      color: #142219;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      margin: 0 0 0.45rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+    .top p { margin: 0; color: #dcfce7; font-size: 0.98rem; }
+    .body { padding: 2rem 1.75rem; }
+    .qr-box {
+      display: inline-grid;
+      place-items: center;
+      padding: 1.15rem;
+      border-radius: 20px;
+      border: 3px dashed #d97706;
+      background: #fffcf5;
+      margin-bottom: 1.25rem;
+    }
+    .qr-box img { width: 220px; height: 220px; display: block; border-radius: 10px; }
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.4rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: left;
+      background: #fbf9f4;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; }
+    .btn {
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+      border: 2px solid #143625;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      color: #143625;
+      background: #ffffff;
+    }
+    .btn-main { background: #143625; color: #ffffff; }
+    .foot {
+      background: #fbf9f4;
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid rgba(20, 54, 37, 0.12);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4b5c52;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .actions { display: none; }
+      .sheet { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <div class="top">
+      <span class="badge">Pedido Express · Sin Fila</span>
+      <h1>Granja B&amp;L</h1>
+      <p>Escaneá el QR desde tu celular para ver promos por kilo y encargar por WhatsApp</p>
+    </div>
+    <div class="body">
+      <div class="qr-box">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&color=143625&data=https://estudioalbiceleste.com.ar/demo-granja/"
+          alt="Código QR del catálogo de Granja B&amp;L"
+          width="220"
+          height="220"
+        >
+      </div>
+      <ol class="steps">
+        <li>1. Apuntá la cámara de tu celular al código QR</li>
+        <li>2. Elegí tus kilos de pollo, milanesas o promos</li>
+        <li>3. Mandá el WhatsApp y pasá directo a retirar sin fila</li>
+      </ol>
+      <div class="actions">
+        <button type="button" class="btn btn-main" onclick="window.print()">Imprimir cartel (A4 / A5)</button>
+        <a href="index.html" class="btn">← Volver a la web</a>
+      </div>
+    </div>
+    <div class="foot">Granja B&amp;L · Lomas de Zamora · Diseño por Estudio Albiceleste</div>
+  </article>
+</body>
+</html>
