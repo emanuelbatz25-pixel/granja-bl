@@ -282,7 +282,7 @@
   // =========================================================================
   // 2. Helper: Action Slot (Add Button <-> Live 44x44 Stepper)
   // =========================================================================
-  function buildActionControlHTML(item, variant = 'gold') {
+  function buildActionControlHTML(item, variant = 'primary') {
     const qty = getItemQty(item.id);
     if (qty > 0) {
       const decIcon = qty === 1 ? '#icon-trash' : '#icon-minus';
@@ -299,7 +299,7 @@
         </div>
       `;
     }
-    const btnClass = variant === 'whatsapp' ? 'btn-whatsapp' : variant === 'forest' ? 'btn-forest' : 'btn-gold';
+    const btnClass = variant === 'whatsapp' ? 'btn-whatsapp' : variant === 'charcoal' ? 'btn-charcoal' : 'btn-primary';
     const label = variant === 'whatsapp' ? 'Sumar pack' : 'Sumar';
     return `
       <button type="button" class="btn ${btnClass} btn-sm" data-add-id="${item.id}">
@@ -312,7 +312,7 @@
   function syncAllCardSteppers() {
     document.querySelectorAll('[data-action-slot]').forEach((slot) => {
       const id = slot.getAttribute('data-action-slot');
-      const variant = slot.getAttribute('data-btn-variant') || 'gold';
+      const variant = slot.getAttribute('data-btn-variant') || 'primary';
       const item = getItemById(id);
       if (!item) return;
       slot.innerHTML = buildActionControlHTML(item, variant);
@@ -497,8 +497,8 @@
               ${p.oldPrice ? `<span class="tile-price-old">${formatARS(p.oldPrice)}</span>` : ''}
               <strong class="tile-price">${formatARS(p.price)}</strong>
             </div>
-            <div class="card-action-slot" data-action-slot="${p.id}" data-btn-variant="forest">
-              ${buildActionControlHTML(p, 'forest')}
+            <div class="card-action-slot" data-action-slot="${p.id}" data-btn-variant="charcoal">
+              ${buildActionControlHTML(p, 'charcoal')}
             </div>
           </div>
         </div>
@@ -523,8 +523,8 @@
           <p>${p.desc}</p>
           <div class="prod-foot">
             <strong class="prod-price">${formatARS(p.price)}</strong>
-            <div class="card-action-slot" data-action-slot="${p.id}" data-btn-variant="gold">
-              ${buildActionControlHTML(p, 'gold')}
+            <div class="card-action-slot" data-action-slot="${p.id}" data-btn-variant="primary">
+              ${buildActionControlHTML(p, 'primary')}
             </div>
           </div>
         </div>
@@ -1073,7 +1073,7 @@
     farmSpyTargets.forEach(({ sec }) => farmSpy.observe(sec));
   }
 
-  // Golden morning dust canvas (offscreen sprites + true cancelAnimationFrame)
+  // Warm terracotta-ivory dust canvas (offscreen sprites + true cancelAnimationFrame)
   const canvas = document.getElementById('farm-canvas');
   const hero = document.querySelector('.hero');
   const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1092,8 +1092,8 @@
       off.height = 14;
       const octx = off.getContext('2d');
       const grad = octx.createRadialGradient(7, 7, 1, 7, 7, 6);
-      grad.addColorStop(0, `rgba(253, 230, 138, ${alpha})`);
-      grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      grad.addColorStop(0, `rgba(251, 208, 192, ${alpha})`);
+      grad.addColorStop(1, 'rgba(224, 109, 83, 0)');
       octx.fillStyle = grad;
       octx.fillRect(0, 0, 14, 14);
       return off;
