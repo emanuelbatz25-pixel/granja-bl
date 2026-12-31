@@ -413,7 +413,7 @@ img, svg { display: block; max-inline-size: 100%; }
   place-items: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .cart-count.is-popping,
   .fc-badge.is-popping {
     animation: badge-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -731,24 +731,28 @@ img, svg { display: block; max-inline-size: 100%; }
    Marquesina Continua
    ========================================================================== */
 .farm-marquee {
+  position: relative;
   background: var(--charcoal);
   color: var(--crimson-on-dark);
   border-block-end: 2px solid rgba(166, 43, 31, 0.36);
-  padding-block: 0.78rem;
+  padding-block: 0.82rem;
   overflow: hidden;
   user-select: none;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .farm-marquee-track {
   display: flex;
   width: max-content;
-  gap: 2.2rem;
+  gap: 0;
   font-size: 0.81rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  animation: farm-marquee-slide 28s linear infinite;
+  will-change: transform;
+  animation: farm-marquee-slide 26s linear infinite !important;
 }
 
 @keyframes farm-marquee-slide {
@@ -756,8 +760,22 @@ img, svg { display: block; max-inline-size: 100%; }
   to { transform: translate3d(-50%, 0, 0); }
 }
 
-.farm-marquee-group { display: flex; align-items: center; gap: 2.2rem; }
-.m-dot { color: var(--ember); }
+.farm-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-inline-end: 2.2rem;
+}
+.m-dot {
+  color: var(--ember);
+  display: inline-block;
+  animation: farm-gem-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes farm-gem-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+  50% { transform: scale(1.25) rotate(45deg); opacity: 1; }
+}
 
 /* ==========================================================================
    Sections & Warm Spotlight
@@ -964,44 +982,100 @@ main section:not(.hero) {
 }
 
 .armador-profile-btn {
-  min-block-size: 58px;
-  padding: 0.7rem 0.85rem;
-  border-radius: 14px;
+  min-block-size: 64px;
+  padding: 0.75rem 0.95rem;
+  border-radius: 16px;
   border: 1.5px solid var(--border-strong);
   background: var(--bg);
   text-align: left;
   display: grid;
-  grid-template-columns: 38px 1fr;
-  gap: 0.75rem;
+  grid-template-columns: 46px 1fr 22px;
+  gap: 0.85rem;
   align-items: center;
   cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.22s ease;
+}
+
+@media (hover: hover) {
+  .armador-profile-btn:hover {
+    transform: translateX(4px);
+    background: var(--surface);
+    border-color: var(--crimson);
+    box-shadow: var(--shadow-sm);
+  }
+  .armador-profile-btn:hover .armador-prof-ico {
+    transform: scale(1.08) rotate(-4deg);
+    border-color: rgba(166, 43, 31, 0.32);
+  }
 }
 
 .armador-prof-ico {
-  inline-size: 38px;
-  block-size: 38px;
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--charcoal);
-  border: 1px solid var(--border);
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #FFFFFF, var(--crimson-soft));
+  color: var(--crimson-active);
+  border: 1.5px solid rgba(166, 43, 31, 0.18);
+  box-shadow: 0 4px 10px rgba(166, 43, 31, 0.08);
   display: grid;
   place-items: center;
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.armador-profile-btn strong { display: block; font-size: 0.94rem; color: var(--charcoal); line-height: 1.2; }
-.armador-profile-btn span { display: block; font-size: 0.81rem; color: var(--muted); line-height: 1.3; margin-block-start: 0.12rem; }
+.armador-prof-radio {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  border: 1.8px solid var(--border-strong);
+  background: var(--surface);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.armador-prof-radio svg {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.16s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.armador-profile-btn[aria-checked="true"] .armador-prof-radio svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.armador-profile-btn strong { display: block; font-size: 0.95rem; color: var(--charcoal); line-height: 1.2; }
+.armador-profile-btn span { display: block; font-size: 0.81rem; color: var(--muted); line-height: 1.32; margin-block-start: 0.14rem; }
 
 .armador-profile-btn[aria-checked="true"] {
   background: var(--surface);
-  border-color: var(--charcoal);
-  box-shadow: inset 4px 0 0 var(--charcoal), var(--shadow-sm);
+  border-color: var(--crimson);
+  box-shadow: inset 4px 0 0 var(--crimson), 0 10px 24px rgba(166, 43, 31, 0.1);
 }
 
 .armador-profile-btn[aria-checked="true"] .armador-prof-ico {
-  background: var(--charcoal);
+  background: linear-gradient(135deg, var(--charcoal), #322520);
   color: var(--crimson-on-dark);
   border-color: var(--charcoal);
+  box-shadow: 0 8px 18px rgba(30, 25, 22, 0.22);
+  transform: scale(1.04);
+}
+
+.armador-profile-btn[aria-checked="true"] .armador-prof-radio {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+  transform: scale(1.08);
 }
 
 .armador-freezer-toggle {
@@ -1826,7 +1900,7 @@ main section:not(.hero) {
   flex-direction: column;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .cart-dialog {
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, display 0.25s, overlay 0.25s;
     transition-behavior: allow-discrete;
@@ -2158,7 +2232,7 @@ main section:not(.hero) {
   padding-block: 0.75rem 1.15rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .mobile-nav.is-open .mobile-nav-inner a {
     animation: farm-nav-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -2216,7 +2290,7 @@ main section:not(.hero) {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .toast {
     animation: farm-toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -2389,14 +2463,141 @@ main section:not(.hero) {
   }
 }
 
-/* Selective reduced motion (no global 0.01ms override) */
-@media (prefers-reduced-motion: reduce) {
-  .farm-marquee-track { animation: none; }
-  .farm-canvas { display: none; }
-  .mobile-nav,
-  .floating-cart-bar,
-  .farm-sliding-pill,
-  .farm-scroll-top {
-    transition: none;
+/* Live Hero Ambient Zoom, Pulsing Beacon, Card Hairline Accents & Tactile Micro-Motion */
+.hero-farm-img {
+  animation: farm-hero-breathe 22s ease-in-out infinite alternate;
+  transform-origin: center 55%;
+}
+
+@keyframes farm-hero-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.status-dot {
+  position: relative;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+  animation: farm-dot-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.status-pill:not(.is-closed) .status-dot {
+  color: #4ADE80;
+}
+
+@keyframes farm-dot-ping {
+  0% { transform: scale(0.8); opacity: 0.65; }
+  80%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+.promo-tile,
+.product-card,
+.step-card,
+.location-card,
+.map-card {
+  position: relative;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.28s ease;
+}
+
+.promo-tile::before,
+.product-card::before,
+.pillar-card::before,
+.step-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 3px;
+  background: linear-gradient(90deg, var(--crimson), var(--ember), var(--wa));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .promo-tile:hover,
+  .product-card:hover,
+  .location-card:hover,
+  .map-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(166, 43, 31, 0.38);
+    box-shadow: 0 20px 42px rgba(20, 16, 14, 0.13);
   }
+  .promo-tile:hover::before,
+  .product-card:hover::before,
+  .pillar-card:hover::before,
+  .step-card:hover::before {
+    transform: scaleX(1);
+  }
+  .promo-tile:hover .card-photo img,
+  .product-card:hover .card-photo img {
+    transform: scale(1.07);
+  }
+  .step-card:hover .step-num {
+    transform: scale(1.12) rotate(-5deg);
+  }
+  .info-list li:hover .info-ico {
+    transform: scale(1.1) rotate(-4deg);
+    background: var(--charcoal);
+    color: var(--crimson-on-dark);
+  }
+}
+
+.card-photo img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-num,
+.info-ico {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.armador-freezer-toggle:hover .freezer-copy svg {
+  transform: rotate(35deg) scale(1.12);
+}
+
+.freezer-copy svg {
+  color: var(--wa);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Always active micro-animations (opt-in data-motion="reduced" only) */
+.toast {
+  animation: farm-toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toast.is-leaving {
+  animation: farm-toast-out 0.24s ease forwards;
+}
+.ticket-item.is-entering {
+  animation: farm-ticket-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#armador-total-price.is-popping {
+  animation: farm-price-pop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card-stepper:not([hidden]) {
+  animation: farm-stepper-pop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.is-just-added {
+  animation: farm-card-added 0.45s ease;
+}
+.ship-meter.is-just-unlocked,
+.cart-ship-bar.is-just-unlocked {
+  animation: farm-ship-unlock 0.6s ease;
+}
+
+html[data-motion="reduced"] .farm-marquee-track,
+html[data-motion="reduced"] .hero-farm-img {
+  animation: none !important;
 }

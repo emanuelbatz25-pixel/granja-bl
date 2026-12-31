@@ -193,7 +193,8 @@
    * ESTADO
    */
   const prefersReducedMotion = () =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.dataset.motion === 'reduced';
+  let lastArmadorTotal = 0;
 
   let currentCat = 'todos';
   let armadorState = { size: '4', profile: 'equilibrado', freezer: true };
@@ -405,7 +406,22 @@
     }
     if (avgEl) avgEl.textContent = `${formatARS(total / plan.kg)}/kg aprox.`;
     if (totalEl) {
-      totalEl.textContent = formatARS(total);
+      if (!prefersReducedMotion() && lastArmadorTotal > 0 && lastArmadorTotal !== total) {
+        const startVal = lastArmadorTotal;
+        const diff = total - startVal;
+        const startTs = performance.now();
+        const dur = 280;
+        const stepCount = (now) => {
+          const p = Math.min(1, (now - startTs) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          totalEl.textContent = formatARS(startVal + diff * eased);
+          if (p < 1) requestAnimationFrame(stepCount);
+        };
+        requestAnimationFrame(stepCount);
+      } else {
+        totalEl.textContent = formatARS(total);
+      }
+      lastArmadorTotal = total;
       if (!prefersReducedMotion()) {
         totalEl.classList.remove('is-popping');
         void totalEl.offsetWidth;
@@ -1141,12 +1157,12 @@
     };
 
     const syncCanvasLoop = () => {
-      const shouldRun = isHeroVisible && !document.hidden && !reducedQuery.matches;
+      const shouldRun = isHeroVisible && !document.hidden && !prefersReducedMotion();
       if (shouldRun && rafId === null) {
         rafId = requestAnimationFrame(draw);
       } else if (!shouldRun) {
         stopCanvas();
-        if (reducedQuery.matches) ctx.clearRect(0, 0, w, h);
+        if (prefersReducedMotion()) ctx.clearRect(0, 0, w, h);
       }
     };
 
@@ -1176,7 +1192,7 @@
         if (tiltRaf !== null) return;
         tiltRaf = requestAnimationFrame(() => {
           tiltRaf = null;
-          if (!lastTiltEv || reducedQuery.matches) return;
+          if (!lastTiltEv || prefersReducedMotion()) return;
           const r = heroCard.getBoundingClientRect();
           const nx = (lastTiltEv.clientX - r.left) / r.width - 0.5;
           const ny = (lastTiltEv.clientY - r.top) / r.height - 0.5;
@@ -1207,60 +1223,84 @@
     }, { passive: true });
   }
 
-  // GSAP + ScrollTrigger with matchMedia (single animation engine)
-  if (typeof window.gsap !== 'undefined') {
+  // GSAP + ScrollTrigger full-page choreography (runs cleanly on all PCs)
+  if (typeof window.gsap !== 'undefined' && !prefersReducedMotion()) {
     const gsap = window.gsap;
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
 
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } })
-        .from('.status-pill', { y: 14, opacity: 0, duration: 0.48 })
-        .from('.hero h1', { y: 20, opacity: 0, duration: 0.6 }, '-=0.28')
-        .from('.hero-lead', { y: 14, opacity: 0, duration: 0.5 }, '-=0.34')
-        .from('.hero-actions .btn', { y: 12, opacity: 0, stagger: 0.08, duration: 0.44 }, '-=0.28')
-        .from('.hero-trust li', { y: 10, opacity: 0, stagger: 0.06, duration: 0.38 }, '-=0.24')
-        .from('.hero-promo-card', { y: 22, opacity: 0, duration: 0.62 }, '-=0.52');
+    gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } })
+      .from('.status-pill', { y: 14, opacity: 0, duration: 0.48 })
+      .from('.hero h1', { y: 22, opacity: 0, duration: 0.6 }, '-=0.28')
+      .from('.hero-lead', { y: 16, opacity: 0, duration: 0.5 }, '-=0.34')
+      .from('.hero-actions .btn', { y: 14, opacity: 0, stagger: 0.08, duration: 0.44 }, '-=0.28')
+      .from('.hero-trust li', { y: 10, opacity: 0, stagger: 0.06, duration: 0.38 }, '-=0.24')
+      .from('.hero-promo-card', { y: 26, scale: 0.97, opacity: 0, duration: 0.65 }, '-=0.52');
 
-      if (!window.ScrollTrigger) return;
+    if (window.ScrollTrigger) {
+      gsap.utils.toArray('.section-head').forEach((head) => {
+        gsap.from(head.children, {
+          y: 18,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.52,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: head, start: 'top 88%', once: true }
+        });
+      });
+
+      gsap.from('.farm-story-bar', {
+        y: 18, opacity: 0, duration: 0.5, ease: 'power2.out', clearProps: 'transform',
+        scrollTrigger: { trigger: '.farm-story-bar', start: 'top 88%', once: true }
+      });
 
       gsap.from('.pillar-card', {
-        y: 18, opacity: 0, stagger: 0.08, duration: 0.5, ease: 'power2.out', clearProps: 'transform',
+        y: 22, opacity: 0, stagger: 0.1, duration: 0.54, ease: 'power3.out', clearProps: 'transform',
         scrollTrigger: { trigger: '.pillars-grid', start: 'top 86%', once: true }
       });
 
       gsap.from('.armador-board', {
-        y: 20, opacity: 0, duration: 0.55, ease: 'power2.out', clearProps: 'transform',
+        y: 24, opacity: 0, duration: 0.6, ease: 'power3.out', clearProps: 'transform',
         scrollTrigger: { trigger: '.armador-board', start: 'top 86%', once: true }
       });
 
+      gsap.from('.armador-profile-btn', {
+        x: -16, opacity: 0, stagger: 0.08, duration: 0.46, ease: 'power2.out', clearProps: 'transform',
+        scrollTrigger: { trigger: '.armador-profiles', start: 'top 88%', once: true }
+      });
+
       gsap.from('.promo-tile', {
-        y: 20, opacity: 0, stagger: 0.08, duration: 0.52, ease: 'power2.out', clearProps: 'transform',
+        y: 24, opacity: 0, stagger: 0.1, duration: 0.56, ease: 'power3.out', clearProps: 'transform',
         scrollTrigger: { trigger: '.promos-grid', start: 'top 86%', once: true }
       });
 
+      gsap.from('.category-tabs', {
+        y: 14, opacity: 0, duration: 0.45, ease: 'power2.out', clearProps: 'transform',
+        scrollTrigger: { trigger: '.category-tabs', start: 'top 88%', once: true }
+      });
+
       gsap.from('#catalog-grid .product-card', {
-        y: 18, opacity: 0, stagger: 0.04, duration: 0.46, ease: 'power2.out', clearProps: 'transform',
+        y: 22, opacity: 0, stagger: 0.045, duration: 0.48, ease: 'power2.out', clearProps: 'transform',
         scrollTrigger: { trigger: '#catalog-grid', start: 'top 86%', once: true }
       });
 
       const line = document.querySelector('.steps-line-fill');
       if (line) {
         gsap.fromTo(line, { scaleX: 0 }, {
-          scaleX: 1, duration: 0.9, ease: 'power2.inOut',
+          scaleX: 1, duration: 0.95, ease: 'power2.inOut',
           scrollTrigger: { trigger: '.steps-wrap', start: 'top 84%', once: true }
         });
       }
 
       gsap.from('.step-card', {
-        y: 18, opacity: 0, stagger: 0.09, duration: 0.5, ease: 'power2.out', clearProps: 'transform',
+        y: 22, opacity: 0, stagger: 0.1, duration: 0.54, ease: 'power3.out', clearProps: 'transform',
         scrollTrigger: { trigger: '.steps-grid', start: 'top 86%', once: true }
       });
 
       gsap.from('.location-card, .map-card', {
-        y: 18, opacity: 0, stagger: 0.1, duration: 0.55, ease: 'power2.out', clearProps: 'transform',
+        y: 22, opacity: 0, stagger: 0.12, duration: 0.58, ease: 'power3.out', clearProps: 'transform',
         scrollTrigger: { trigger: '.location-grid', start: 'top 86%', once: true }
       });
-    });
+    }
   }
 })();
